@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Literary Oasis | Borrowed Books</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-800 transition-colors duration-300 flex flex-col h-screen overflow-hidden">
+
+    <!-- HEADER (same as dashboard) -->
+    <header class="bg-[#111214] py-4 px-6 lg:px-12 shadow flex justify-between items-center text-white">
+        <div class="text-xl font-bold">Literary<span class="text-[#8BAE66]"> Oasis</span></div>
+
+        <nav class="flex items-center space-x-4 lg:space-x-8 text-[#8BAE66] font-bold text-sm lg:text-base">
+            <a href="about.html" class="hover:text-white transition">About Us</a>
+            <a href="faq.html" class="hover:text-white transition">FAQ</a>
+            <a href="profile.html" class="hover:text-white transition">Profile</a>
+        </nav>
+
+        <div id="welcome-message" class="text-sm font-semibold"></div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+
+        <!-- SIDEBAR (same as dashboard) -->
+        <aside id="sidebar" class="flex flex-col w-64 h-full px-5 py-8 bg-white border-r dark:bg-gray-900 dark:border-gray-700 relative">
+
+            <button onclick="toggleSidebar()" class="absolute -right-3 top-10 bg-white dark:bg-gray-800 border rounded-full p-1 shadow-md">
+                <svg id="toggle-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                </svg>
+            </button>
+
+            <nav class="space-y-6">
+                <div class="space-y-3">
+                    <label class="sidebar-content px-3 text-xs text-gray-500 uppercase">Dashboard</label>
+
+                    <a href="dashboard.html" class="flex items-center px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+                        <span class="sidebar-content mx-2 text-sm">Explore</span>
+                    </a>
+
+                    <a href="borrowed.html" class="flex items-center px-3 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg">
+                        <span class="sidebar-content mx-2 text-sm font-bold">Borrowed Books</span>
+                    </a>
+                </div>
+            </nav>
+
+            <button onclick="logout()" class="mt-auto px-3 py-2">Logout</button>
+            <button onclick="toggleDarkMode()" class="mt-4 px-3 py-2">Toggle Theme</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 overflow-y-auto p-6 lg:p-12">
+            <div class="max-w-5xl mx-auto">
+
+                <h2 class="text-2xl font-bold mb-6 dark:text-white">Your Borrowed Books</h2>
+
+                <div id="borrowed-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Books will be inserted here -->
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="javascript/borrowed.js"></script>
+</body>
+</html>
